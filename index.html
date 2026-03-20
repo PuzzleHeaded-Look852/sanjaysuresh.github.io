@@ -3,149 +3,1127 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sanjay Suresh | AI Systems Engineer</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>Sanjay Suresh — AI Systems Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body { background-color: #020617; color: #f8fafc; scroll-behavior: smooth; }
-        .hero-gradient { background: radial-gradient(circle at 50% 50%, #0f172a 0%, #020617 100%); }
-        .accent-gradient { background: linear-gradient(90deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .card { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(56, 189, 248, 0.1); transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
-        .card:hover { border-color: #38bdf8; transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
-        .pill { background: rgba(56, 189, 248, 0.05); border: 1px solid rgba(56, 189, 248, 0.2); color: #7dd3fc; }
-        .tech-label { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.05em; color: #94a3b8; text-transform: uppercase; }
-        .timeline-border { border-left: 2px solid #1e293b; }
+        :root {
+            --bg: #F5F2EC;
+            --bg-card: #FDFBF7;
+            --ink: #0D0D0D;
+            --ink-muted: #6B6860;
+            --ink-light: #A8A49C;
+            --accent: #C84B2F;
+            --accent-soft: #F0E8E0;
+            --sky: #2563EB;
+            --purple: #7C3AED;
+            --emerald: #059669;
+            --border: #DDD8CF;
+            --border-strong: #B8B2A8;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--ink);
+            font-family: 'Instrument Sans', sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Noise texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.5;
+        }
+
+        /* ---- NAV ---- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(245, 242, 236, 0.92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 40px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.1rem;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .nav-logo span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        .nav-links .icon-link {
+            color: var(--ink);
+            font-size: 1rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links .icon-link:hover { color: var(--accent); }
+
+        /* ---- HERO ---- */
+        .hero {
+            padding: 140px 40px 80px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .hero-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .hero-eyebrow-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero-eyebrow-text {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+        }
+
+        .hero-headline {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(3.5rem, 8vw, 7rem);
+            line-height: 1.0;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+            margin-bottom: 32px;
+        }
+
+        .hero-headline em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .hero-subtext {
+            max-width: 580px;
+            font-size: 1.05rem;
+            color: var(--ink-muted);
+            line-height: 1.75;
+            margin-bottom: 48px;
+        }
+
+        .hero-subtext strong { color: var(--ink); font-weight: 600; }
+
+        .hero-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pill {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border: 1px solid var(--border-strong);
+            border-radius: 3px;
+            color: var(--ink-muted);
+            background: var(--bg-card);
+            transition: all 0.2s;
+        }
+
+        .pill:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        /* ---- DIVIDER ---- */
+        .section-divider {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ---- SECTION HEADER ---- */
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            gap: 20px;
+            padding: 60px 40px 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-number {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--ink-light);
+            letter-spacing: 0.1em;
+        }
+
+        .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.4rem;
+            letter-spacing: -0.025em;
+            color: var(--ink);
+        }
+
+        /* ---- AI AGENTS SECTION ---- */
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            max-width: 1100px;
+            margin: 0 auto 80px;
+            padding: 0 40px;
+            background: var(--border);
+        }
+
+        .agent-card {
+            background: var(--bg-card);
+            padding: 40px 36px;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.3s;
+        }
+
+        .agent-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            transition: transform 0.3s;
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+
+        .agent-card.sky::before { background: var(--sky); }
+        .agent-card.purple::before { background: var(--purple); }
+        .agent-card.emerald::before { background: var(--emerald); }
+
+        .agent-card:hover { background: #FFF; }
+        .agent-card:hover::before { transform: scaleX(1); }
+
+        .agent-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 1.2rem;
+        }
+
+        .agent-card.sky .agent-icon { background: #EFF6FF; color: var(--sky); }
+        .agent-card.purple .agent-icon { background: #F5F3FF; color: var(--purple); }
+        .agent-card.emerald .agent-icon { background: #ECFDF5; color: var(--emerald); }
+
+        .agent-tag {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .agent-card.sky .agent-tag { color: var(--sky); }
+        .agent-card.purple .agent-tag { color: var(--purple); }
+        .agent-card.emerald .agent-tag { color: var(--emerald); }
+
+        .agent-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .agent-desc {
+            font-size: 0.875rem;
+            color: var(--ink-muted);
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .agent-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 28px;
+        }
+
+        .agent-tech-tag {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.06em;
+            padding: 3px 8px;
+            border-radius: 2px;
+            font-weight: 500;
+        }
+
+        .agent-card.sky .agent-tech-tag { background: #EFF6FF; color: #1D4ED8; }
+        .agent-card.purple .agent-tech-tag { background: #F5F3FF; color: #6D28D9; }
+        .agent-card.emerald .agent-tech-tag { background: #ECFDF5; color: #047857; }
+
+        .agent-launch {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            transition: all 0.2s;
+            border: 1px solid;
+        }
+
+        .agent-card.sky .agent-launch { border-color: var(--sky); color: var(--sky); }
+        .agent-card.sky .agent-launch:hover { background: var(--sky); color: white; }
+        .agent-card.purple .agent-launch { border-color: var(--purple); color: var(--purple); }
+        .agent-card.purple .agent-launch:hover { background: var(--purple); color: white; }
+        .agent-card.emerald .agent-launch { border-color: var(--emerald); color: var(--emerald); }
+        .agent-card.emerald .agent-launch:hover { background: var(--emerald); color: white; }
+
+        /* ---- EXPERIENCE ---- */
+        .experience-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: var(--border);
+        }
+
+        .exp-card {
+            background: var(--bg-card);
+            padding: 40px 36px;
+            position: relative;
+        }
+
+        .exp-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .exp-status.active { color: var(--emerald); }
+        .exp-status.past { color: var(--ink-light); }
+
+        .exp-status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .exp-status.active .exp-status-dot {
+            background: var(--emerald);
+            animation: pulse 2s infinite;
+        }
+
+        .exp-status.past .exp-status-dot { background: var(--ink-light); }
+
+        .exp-role {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+
+        .exp-company {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .exp-desc {
+            font-size: 0.875rem;
+            color: var(--ink-muted);
+            line-height: 1.75;
+        }
+
+        /* ---- SKILLS ---- */
+        .skills-section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px 80px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: var(--border);
+        }
+
+        .skills-block {
+            background: var(--bg-card);
+            padding: 40px 36px;
+        }
+
+        .skills-block-title {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+
+        .skills-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .skills-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.875rem;
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        .skills-list li::before {
+            content: '';
+            width: 20px;
+            height: 1px;
+            background: var(--border-strong);
+            flex-shrink: 0;
+        }
+
+        /* ---- FEATURED PROJECT ---- */
+        .featured-project-wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px 1px;
+            background: var(--bg);
+        }
+
+        .featured-project {
+            background: var(--ink);
+            border-radius: 0;
+            padding: 56px 56px 52px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-project::before {
+            content: 'FPS';
+            position: absolute;
+            right: -10px;
+            top: -30px;
+            font-family: 'DM Serif Display', serif;
+            font-size: 11rem;
+            font-style: italic;
+            color: rgba(255,255,255,0.03);
+            pointer-events: none;
+            line-height: 1;
+            user-select: none;
+        }
+
+        .featured-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #F59E0B;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            padding: 5px 12px;
+            border-radius: 3px;
+            margin-bottom: 20px;
+        }
+
+        .featured-badge i { font-size: 0.55rem; }
+
+        .featured-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.6rem;
+            letter-spacing: -0.03em;
+            color: #FFFFFF;
+            line-height: 1.1;
+            margin-bottom: 18px;
+        }
+
+        .featured-title em {
+            font-style: italic;
+            color: #F59E0B;
+        }
+
+        .featured-desc {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.55);
+            line-height: 1.75;
+            margin-bottom: 28px;
+        }
+
+        .featured-desc strong { color: rgba(255,255,255,0.85); font-weight: 600; }
+
+        .featured-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 32px;
+        }
+
+        .featured-tech-tag {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.06em;
+            padding: 4px 10px;
+            border-radius: 2px;
+            font-weight: 500;
+            background: rgba(255,255,255,0.07);
+            color: rgba(255,255,255,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .featured-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .featured-link-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 11px 22px;
+            border-radius: 4px;
+            transition: all 0.2s;
+            background: #F59E0B;
+            color: #0D0D0D;
+            border: 1px solid #F59E0B;
+        }
+
+        .featured-link-primary:hover {
+            background: #FBBF24;
+            border-color: #FBBF24;
+        }
+
+        .featured-link-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 11px 22px;
+            border-radius: 4px;
+            transition: all 0.2s;
+            background: transparent;
+            color: rgba(255,255,255,0.6);
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .featured-link-secondary:hover {
+            border-color: rgba(255,255,255,0.4);
+            color: rgba(255,255,255,0.9);
+        }
+
+        .featured-visual {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .game-window {
+            background: #0a0a0a;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .game-window-bar {
+            background: rgba(255,255,255,0.04);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .window-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+        }
+
+        .game-window-content {
+            padding: 24px 20px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.35);
+            line-height: 1.9;
+        }
+
+        .game-window-content .highlight { color: #F59E0B; }
+        .game-window-content .green { color: #34D399; }
+        .game-window-content .blue { color: #60A5FA; }
+
+        .prompt-stat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 6px;
+            padding: 14px 18px;
+        }
+
+        .prompt-stat-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.62rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.3);
+        }
+
+        .prompt-stat-value {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.4rem;
+            color: #F59E0B;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .featured-project { grid-template-columns: 1fr; gap: 36px; padding: 36px 28px; }
+            .featured-project::before { display: none; }
+            .featured-project-wrap { padding: 0 20px 1px; }
+        }
+
+        /* ---- PROJECTS ---- */
+        .projects-section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: var(--border);
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            padding: 40px 36px;
+            transition: background 0.2s;
+        }
+
+        .project-card:hover { background: #FFF; }
+
+        .project-card-tag {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink-light);
+            margin-bottom: 12px;
+        }
+
+        .project-card-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.4rem;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            margin-bottom: 12px;
+        }
+
+        .project-card-desc {
+            font-size: 0.875rem;
+            color: var(--ink-muted);
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            text-decoration: none;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 2px;
+            transition: all 0.2s;
+        }
+
+        .project-link:hover { color: var(--accent); border-color: var(--accent); }
+
+        /* ---- FOOTER ---- */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 48px 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-left {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.1rem;
+            color: var(--ink);
+        }
+
+        .footer-left span { color: var(--accent); }
+
+        .footer-sub {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink-light);
+            margin-top: 6px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink-muted);
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .footer-links a:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* ---- ANIMATIONS ---- */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ---- RESPONSIVE ---- */
+        @media (max-width: 768px) {
+            nav { padding: 0 20px; }
+            .hero { padding: 120px 20px 60px; }
+            .hero-headline { font-size: 3rem; }
+            .section-header { padding: 48px 20px 32px; }
+            .agents-grid { grid-template-columns: 1fr; padding: 0 20px; }
+            .experience-container { grid-template-columns: 1fr; padding: 0 20px 60px; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .projects-section { grid-template-columns: 1fr; padding: 0 20px 60px; }
+            .skills-section { padding: 0 20px 60px; }
+            footer { flex-direction: column; gap: 24px; text-align: center; padding: 40px 20px; }
+            .section-divider { padding: 0 20px; }
+        }
     </style>
 </head>
-<body class="hero-gradient min-h-screen">
+<body>
 
-    <nav class="fixed top-0 w-full z-50 bg-slate-950/90 backdrop-blur-lg border-b border-slate-800">
-        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-            <span class="text-xl font-black tracking-tighter italic">SANJAY<span class="text-sky-400">SURESH</span></span>
-            <div class="space-x-8 text-xs font-bold uppercase tracking-widest text-slate-400">
-                <a href="#architectures" class="hover:text-sky-400 transition">Architectures</a>
-                <a href="#experience" class="hover:text-sky-400 transition">Experience</a>
-                <a href="https://github.com/PuzzleHeaded-Look852" target="_blank" class="text-white"><i class="fab fa-github text-lg"></i></a>
-                <a href="https://www.linkedin.com/in/sanjay-suresh-321a6b298/" target="_blank" class="text-white"><i class="fab fa-linkedin text-lg"></i></a>
-            </div>
-        </div>
+    <!-- NAV -->
+    <nav>
+        <a href="#" class="nav-logo">Sanjay<span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="#agents">Agents</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="https://github.com/PuzzleHeaded-Look852" target="_blank" class="icon-link"><i class="fab fa-github"></i></a></li>
+            <li><a href="https://www.linkedin.com/in/sanjay-suresh-321a6b298/" target="_blank" class="icon-link"><i class="fab fa-linkedin"></i></a></li>
+        </ul>
     </nav>
 
-    <section class="pt-40 pb-20 px-6 text-center">
-        <h1 class="text-6xl md:text-8xl font-black mb-6 tracking-tight italic">Engineering <span class="accent-gradient">Inference</span>.</h1>
-        <p class="max-w-4xl mx-auto text-slate-400 text-lg md:text-xl font-medium leading-relaxed">
-            <strong>Sanjay Suresh</strong> // 2nd Year CSE Core @ VIT. <br>
+    <!-- HERO -->
+    <section class="hero fade-up visible">
+        <div class="hero-eyebrow">
+            <div class="hero-eyebrow-dot"></div>
+            <span class="hero-eyebrow-text">Available for Internships &amp; Collaborations</span>
+        </div>
+        <h1 class="hero-headline">
+            Engineering<br><em>Inference.</em>
+        </h1>
+        <p class="hero-subtext">
+            <strong>Sanjay Suresh</strong> — 2nd Year CSE @ VIT.<br>
             Bridging the gap between <strong>LLM Theory</strong> and <strong>Production-Grade Software</strong>. 
-            Architecting autonomous agentic workflows and full-stack multimodal systems.
+            Architecting autonomous agentic workflows, multimodal pipelines, and full-stack intelligent systems.
         </p>
-        
-        <div class="mt-12 flex flex-wrap justify-center gap-3 max-w-5xl mx-auto">
-            <span class="pill px-4 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider">LangGraph</span>
-            <span class="pill px-4 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider">Llama-3.2-Vision</span>
-            <span class="pill px-4 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider">Whisper-v3</span>
-            <span class="pill px-4 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider">Groq LPU</span>
-            <span class="pill px-4 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider border-sky-500/50">Flutter / Firebase</span>
-            <span class="pill px-4 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider border-sky-500/50">Java / Spring</span>
-            <span class="pill px-4 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider border-sky-500/50">FastAPI / Python</span>
-            <span class="pill px-4 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider border-sky-500/50">C / C++ / Docker</span>
+        <div class="hero-pills">
+            <span class="pill">LangGraph</span>
+            <span class="pill">Llama-3.2-Vision</span>
+            <span class="pill">Whisper-v3</span>
+            <span class="pill">Groq LPU</span>
+            <span class="pill">Flutter / Firebase</span>
+            <span class="pill">Java / Spring</span>
+            <span class="pill">FastAPI / Python</span>
+            <span class="pill">C / C++ / Docker</span>
+            <span class="pill">RAG Architectures</span>
+            <span class="pill">Vector Databases</span>
+            <span class="pill">Prompt Engineering</span>
         </div>
     </section>
 
-    <section id="experience" class="max-w-6xl mx-auto px-6 py-20">
-        <div class="mb-12">
-            <span class="tech-label">Professional Background</span>
-            <h2 class="text-4xl font-bold mt-2">Work & Leadership</h2>
+    <!-- AI AGENTS -->
+    <div class="section-divider"></div>
+    <div class="section-header fade-up" id="agents">
+        <span class="section-number">01 /</span>
+        <h2 class="section-title">AI Agents, Deployed</h2>
+    </div>
+
+    <div class="agents-grid fade-up">
+        <!-- Voice -->
+        <div class="agent-card sky">
+            <div class="agent-icon"><i class="fas fa-microphone-lines"></i></div>
+            <div class="agent-tag">Real-Time Audio · NLP</div>
+            <h3 class="agent-name">Voice Inference Agent</h3>
+            <p class="agent-desc">
+                A low-latency conversational AI pipeline using Whisper-v3 over WebSockets. Engineered for sub-second time-to-first-token with live streaming transcription and LLM-powered response synthesis.
+            </p>
+            <div class="agent-tech">
+                <span class="agent-tech-tag">Whisper-v3</span>
+                <span class="agent-tech-tag">WebSocket</span>
+                <span class="agent-tech-tag">Groq LPU</span>
+                <span class="agent-tech-tag">FastAPI</span>
+                <span class="agent-tech-tag">Python</span>
+            </div>
+            <a href="https://starwatch644cc-ai-voice-agent.hf.space" target="_blank" class="agent-launch">
+                Launch Demo <i class="fas fa-arrow-up-right-from-square" style="font-size:0.6rem"></i>
+            </a>
         </div>
-        
-        <div class="space-y-12 timeline-border pl-8">
-            <div class="relative">
-                <div class="absolute -left-[41px] top-0 bg-sky-500 h-4 w-4 rounded-full border-4 border-slate-950"></div>
-                <h3 class="text-xl font-bold">Full Stack Engineer <span class="text-sky-400">@ Dr. Labeeb Academy</span></h3>
-                <p class="text-slate-500 text-sm font-bold uppercase tracking-widest">Current // Engineering Lead (Part-Time)</p>
-                <p class="text-slate-400 mt-2 max-w-2xl text-sm leading-relaxed">Architecting end-to-end educational infrastructure. Developed secure video delivery systems and optimized Firebase NoSQL schemas to maintain real-time data consistency for 500+ active students.</p>
-            </div>
 
-            <div class="relative">
-                <div class="absolute -left-[41px] top-0 bg-slate-700 h-4 w-4 rounded-full border-4 border-slate-950"></div>
-                <h3 class="text-xl font-bold">Technical Lead: AI-Mobile <span class="text-slate-400">@ IEEE Computer Society</span></h3>
-                <p class="text-slate-500 text-sm font-bold uppercase tracking-widest">Jan 2025 - Dec 2025</p>
-                <p class="text-slate-400 mt-2 max-w-2xl text-sm leading-relaxed">Directed research for cross-platform AI initiatives. Architected <strong>NeuroVox</strong>, a specialized voice sentinel for early-stage Alzheimer’s detection using latent signal analysis.</p>
+        <!-- Vision -->
+        <div class="agent-card purple">
+            <div class="agent-icon"><i class="fas fa-eye"></i></div>
+            <div class="agent-tag">Computer Vision · Multimodal</div>
+            <h3 class="agent-name">Vision Engine</h3>
+            <p class="agent-desc">
+                Multimodal retail tagging system powered by Llama 3.2 Vision. Outputs deterministic JSON schemas for automated product cataloguing — zero hallucination via structured output constraints.
+            </p>
+            <div class="agent-tech">
+                <span class="agent-tech-tag">Llama 3.2 Vision</span>
+                <span class="agent-tech-tag">Structured JSON</span>
+                <span class="agent-tech-tag">Multimodal LLM</span>
+                <span class="agent-tech-tag">FastAPI</span>
+            </div>
+            <a href="https://starwatch644cc-wardrobe-vision-engine.hf.space" target="_blank" class="agent-launch">
+                Launch Demo <i class="fas fa-arrow-up-right-from-square" style="font-size:0.6rem"></i>
+            </a>
+        </div>
+
+        <!-- FinTech -->
+        <div class="agent-card emerald">
+            <div class="agent-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="agent-tag">Autonomous Agent · Finance</div>
+            <h3 class="agent-name">FinTech Recon Agent</h3>
+            <p class="agent-desc">
+                An autonomous ReAct-pattern agent for semantic financial audit and unstructured data reconciliation. Executes multi-step reasoning over messy transaction data to surface discrepancies.
+            </p>
+            <div class="agent-tech">
+                <span class="agent-tech-tag">LangGraph</span>
+                <span class="agent-tech-tag">ReAct Pattern</span>
+                <span class="agent-tech-tag">LangChain</span>
+                <span class="agent-tech-tag">Vector DB</span>
+            </div>
+            <a href="https://starwatch644cc-fintech-recon-agent.hf.space" target="_blank" class="agent-launch">
+                Launch Demo <i class="fas fa-arrow-up-right-from-square" style="font-size:0.6rem"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- EXPERIENCE -->
+    <div class="section-divider"></div>
+    <div class="section-header fade-up" id="experience">
+        <span class="section-number">02 /</span>
+        <h2 class="section-title">Work & Leadership</h2>
+    </div>
+
+    <div class="experience-container fade-up">
+        <div class="exp-card">
+            <div class="exp-status active">
+                <div class="exp-status-dot"></div>
+                Currently Active
+            </div>
+            <h3 class="exp-role">Full Stack Engineer</h3>
+            <div class="exp-company">Dr. Labeeb Academy — Engineering Lead (Part-Time)</div>
+            <p class="exp-desc">
+                Architecting end-to-end educational infrastructure from the ground up. Developed secure video delivery systems with access control and optimized Firebase NoSQL schemas for real-time data consistency — currently serving 500+ active students with zero downtime SLA.
+            </p>
+        </div>
+
+        <div class="exp-card">
+            <div class="exp-status past">
+                <div class="exp-status-dot"></div>
+                Jan 2025 – Dec 2025
+            </div>
+            <h3 class="exp-role">Technical Lead: AI-Mobile</h3>
+            <div class="exp-company">IEEE Computer Society — VIT Chapter</div>
+            <p class="exp-desc">
+                Directed research and development for cross-platform AI-mobile initiatives. Architected <strong>NeuroVox</strong> — a specialized voice sentinel system for early-stage Alzheimer's detection using latent audio signal analysis and anomaly classification in speech patterns.
+            </p>
+        </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="section-divider"></div>
+    <div class="section-header fade-up" id="skills">
+        <span class="section-number">03 /</span>
+        <h2 class="section-title">Technical Stack</h2>
+    </div>
+
+    <div class="skills-section fade-up">
+        <div class="skills-grid">
+            <div class="skills-block">
+                <div class="skills-block-title">AI / Intelligence Layer</div>
+                <ul class="skills-list">
+                    <li>LangChain / LangGraph</li>
+                    <li>Prompt Engineering &amp; RLHF</li>
+                    <li>RAG Architectures</li>
+                    <li>Whisper-v3 / Llama 3.2 Vision</li>
+                    <li>Vector Databases (FAISS, Pinecone)</li>
+                    <li>Groq LPU Inference</li>
+                    <li>ReAct &amp; Autonomous Agents</li>
+                </ul>
+            </div>
+            <div class="skills-block">
+                <div class="skills-block-title">Software Systems</div>
+                <ul class="skills-list">
+                    <li>Python / FastAPI / Docker</li>
+                    <li>Java / JavaFX / Spring</li>
+                    <li>C / C++ (Systems Programming)</li>
+                    <li>Flutter / Dart (Cross-Platform)</li>
+                    <li>Firebase / NoSQL / Firestore</li>
+                    <li>HTML / CSS / JavaScript</li>
+                    <li>Git / GitHub / CI-CD Basics</li>
+                </ul>
             </div>
         </div>
-    </section>
+    </div>
 
-    <section id="architectures" class="max-w-6xl mx-auto px-6 py-20 border-t border-slate-900">
-        <div class="mb-16">
-            <span class="tech-label">Deployed Systems</span>
-            <h2 class="text-4xl font-bold mt-2">Core Agentic Logic</h2>
-        </div>
-        
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="card p-8 rounded-2xl border-l-4 border-l-sky-500">
-                <h3 class="text-2xl font-bold mb-4">Voice Inference</h3>
-                <p class="text-slate-400 text-sm mb-8 leading-relaxed">Low-latency WebSocket pipeline using Whisper-v3. Optimized for sub-second TTFT.</p>
-                <a href="https://starwatch644cc-ai-voice-agent.hf.space" target="_blank" class="bg-white text-black text-center py-3 rounded-lg font-black text-sm uppercase tracking-tighter hover:bg-sky-400 transition block">Launch Inference</a>
-            </div>
+    <!-- PROJECTS -->
+    <div class="section-divider"></div>
+    <div class="section-header fade-up" id="projects">
+        <span class="section-number">04 /</span>
+        <h2 class="section-title">Projects</h2>
+    </div>
 
-            <div class="card p-8 rounded-2xl border-l-4 border-l-purple-500">
-                <h3 class="text-2xl font-bold mb-4">Vision Engine</h3>
-                <p class="text-slate-400 text-sm mb-8 leading-relaxed">Multimodal retail tagging system via Llama 3.2 Vision and deterministic JSON schemas.</p>
-                <a href="https://starwatch644cc-wardrobe-vision-engine.hf.space" target="_blank" class="bg-white text-black text-center py-3 rounded-lg font-black text-sm uppercase tracking-tighter hover:bg-purple-400 transition block">Launch Vision</a>
-            </div>
-
-            <div class="card p-8 rounded-2xl border-l-4 border-l-emerald-500">
-                <h3 class="text-2xl font-bold mb-4">FinTech Recon</h3>
-                <p class="text-slate-400 text-sm mb-8 leading-relaxed">Autonomous ReAct agent for semantic financial audit and unstructured data reconciliation.</p>
-                <a href="https://starwatch644cc-fintech-recon-agent.hf.space" target="_blank" class="bg-white text-black text-center py-3 rounded-lg font-black text-sm uppercase tracking-tighter hover:bg-emerald-400 transition block">Launch Audit</a>
-            </div>
-        </div>
-    </section>
-
-    <section class="max-w-6xl mx-auto px-6 py-20 border-t border-slate-900">
-        <div class="grid md:grid-cols-2 gap-16">
+    <!-- FEATURED: FPS Game -->
+    <div class="featured-project-wrap fade-up">
+        <div class="featured-project">
+            <!-- Left: Copy -->
             <div>
-                <span class="tech-label">Systems Engineering</span>
-                <h2 class="text-3xl font-bold mt-2 mb-6">Full-Stack Capability</h2>
-                <p class="text-slate-400 mb-8 leading-relaxed">
-                    Proven ability to build scalable mobile and web applications using **Flutter**, **Firebase**, and **FastAPI**. Proficient in low-level systems programming in **C/C++** and high-level enterprise logic in **Java/JavaFX**.
+                <div class="featured-badge">
+                    <i class="fas fa-wand-magic-sparkles"></i>
+                    Featured · Prompt Engineering Showcase
+                </div>
+                <h3 class="featured-title">A Playable FPS<br>Built with <em>Zero Code.</em></h3>
+                <p class="featured-desc">
+                    An entire browser-based First Person Shooter — complete with movement, shooting mechanics, enemy AI, collision, and HUD — created <strong>entirely through AI prompts</strong>. No manual code was written. Every system, from the 3D renderer to game logic, was engineered through precision prompt sequences.
                 </p>
-                <div class="flex gap-4">
-                    <a href="https://github.com/PuzzleHeaded-Look852/Aarogya" target="_blank" class="bg-slate-800 px-6 py-3 rounded-xl font-bold text-sm hover:bg-slate-700 transition">View Aarogya (Flutter)</a>
+                <div class="featured-tech">
+                    <span class="featured-tech-tag">Prompt Engineering</span>
+                    <span class="featured-tech-tag">AI-Generated Code</span>
+                    <span class="featured-tech-tag">JavaScript / Canvas</span>
+                    <span class="featured-tech-tag">Raycasting Engine</span>
+                    <span class="featured-tech-tag">GitHub Pages</span>
+                </div>
+                <div class="featured-links">
+                    <a href="https://puzzleheaded-look852.github.io/SimpleFPSGameUsingAI/" target="_blank" class="featured-link-primary">
+                        <i class="fas fa-gamepad"></i> Play Now
+                    </a>
+                    <a href="https://github.com/PuzzleHeaded-Look852/SimpleFPSGameUsingAI" target="_blank" class="featured-link-secondary">
+                        <i class="fab fa-github"></i> View Prompts
+                    </a>
                 </div>
             </div>
-            
-            <div class="card p-8 rounded-3xl bg-sky-950/20 grid grid-cols-2 gap-8">
-                <div>
-                    <h4 class="tech-label mb-4 text-sky-400">AI Intelligence</h4>
-                    <ul class="text-xs font-bold text-slate-300 space-y-2 uppercase tracking-tighter">
-                        <li>• LangChain / LangGraph</li>
-                        <li>• Prompt Engineering</li>
-                        <li>• RAG Architectures</li>
-                        <li>• Whisper / Llama 3.2</li>
-                        <li>• Vector Databases</li>
-                    </ul>
+
+            <!-- Right: Visual -->
+            <div class="featured-visual">
+                <div class="game-window">
+                    <div class="game-window-bar">
+                        <div class="window-dot" style="background:#FF5F57"></div>
+                        <div class="window-dot" style="background:#FEBC2E"></div>
+                        <div class="window-dot" style="background:#28C840"></div>
+                        <span style="font-family:'DM Mono',monospace;font-size:0.6rem;color:rgba(255,255,255,0.2);margin-left:8px">SimpleFPSGameUsingAI</span>
+                    </div>
+                    <div class="game-window-content">
+                        <div><span class="highlight">PROMPT</span> <span class="blue">#01</span> — "Create a raycasting engine..."</div>
+                        <div><span class="green">✓</span> &nbsp;3D perspective renderer generated</div>
+                        <div><span class="highlight">PROMPT</span> <span class="blue">#07</span> — "Add enemy patrol AI..."</div>
+                        <div><span class="green">✓</span> &nbsp;Pathfinding &amp; state machine built</div>
+                        <div><span class="highlight">PROMPT</span> <span class="blue">#14</span> — "Implement shooting &amp; HUD..."</div>
+                        <div><span class="green">✓</span> &nbsp;Full combat loop deployed</div>
+                        <div style="margin-top:6px;color:rgba(255,255,255,0.15)">— 0 lines written by hand —</div>
+                    </div>
                 </div>
-                <div>
-                    <h4 class="tech-label mb-4 text-sky-400">Software Systems</h4>
-                    <ul class="text-xs font-bold text-slate-300 space-y-2 uppercase tracking-tighter">
-                        <li>• Python / Java / C++</li>
-                        <li>• Flutter / Dart</li>
-                        <li>• Firebase / NoSQL</li>
-                        <li>• Docker / FastAPI</li>
-                        <li>• HTML / CSS / JS</li>
-                    </ul>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                    <div class="prompt-stat">
+                        <span class="prompt-stat-label">Code Written</span>
+                        <span class="prompt-stat-value">0</span>
+                    </div>
+                    <div class="prompt-stat">
+                        <span class="prompt-stat-label">Playable</span>
+                        <span class="prompt-stat-value">Live</span>
+                    </div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <footer class="py-20 text-center border-t border-slate-900">
-        <p class="text-slate-600 font-bold uppercase tracking-widest text-[10px] mb-6 italic">Hand-Coded by Sanjay Suresh // VIT Core CSE</p>
-        <div class="flex justify-center gap-8">
-            <a href="https://github.com/PuzzleHeaded-Look852" class="text-slate-400 hover:text-white transition"><i class="fab fa-github text-xl"></i></a>
-            <a href="https://www.linkedin.com/in/sanjay-suresh-321a6b298/" class="text-slate-400 hover:text-white transition"><i class="fab fa-linkedin text-xl"></i></a>
+    <!-- Other Projects -->
+    <div class="projects-section fade-up" style="margin-top:1px">
+        <div class="project-card">
+            <div class="project-card-tag">Mobile App · Flutter / Firebase</div>
+            <h3 class="project-card-name">Aarogya</h3>
+            <p class="project-card-desc">
+                A full-stack health management mobile application built with Flutter and Firebase. Features real-time patient data sync, role-based access, and a clean medical-grade UI designed for clinical usability.
+            </p>
+            <a href="https://github.com/PuzzleHeaded-Look852/Aarogya" target="_blank" class="project-link">
+                View on GitHub <i class="fab fa-github"></i>
+            </a>
+        </div>
+
+        <div class="project-card">
+            <div class="project-card-tag">Research · AI / Audio Analysis</div>
+            <h3 class="project-card-name">NeuroVox</h3>
+            <p class="project-card-desc">
+                Voice-based early detection system for Alzheimer's disease. Analyzes latent audio features — prosody, pauses, vocal tremor — using signal processing and ML classification pipelines to surface early cognitive markers.
+            </p>
+            <a href="https://github.com/PuzzleHeaded-Look852" target="_blank" class="project-link">
+                View on GitHub <i class="fab fa-github"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="section-divider"></div>
+    <footer class="fade-up">
+        <div>
+            <div class="footer-left">Sanjay<span>.</span>Suresh</div>
+            <div class="footer-sub">VIT Vellore · CSE Core · 2nd Year</div>
+        </div>
+        <div class="footer-links">
+            <a href="https://github.com/PuzzleHeaded-Look852" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/sanjay-suresh-321a6b298/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
         </div>
     </footer>
+
+    <script>
+        // Scroll-triggered fade-up animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.fade-up').forEach(el => {
+            if (!el.classList.contains('visible')) {
+                observer.observe(el);
+            }
+        });
+    </script>
 
 </body>
 </html>
